@@ -1,0 +1,35 @@
+/* Tire Service design tokens: one palette for the proposal, site, bot and insta emulators.
+   Light "workshop" look: concrete-white background, rubber-black text, single cobalt accent.
+   Red / amber / green are reserved for the load indicator only (high / medium / low). */
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Onest:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap");
+
+:root{
+  --bg:#F2F1ED;          /* page: concrete white */
+  --surface:#FFFFFF;     /* cards */
+  --surface2:#E8E7E1;    /* raised / inputs */
+  --line:#D8D6CE;        /* hairlines */
+  --text:#16181C;        /* rubber black */
+  --text2:#474B53;
+  --muted:#7A7E86;
+  --accent:#2349D6;      /* the single accent: cobalt */
+  --accent-ink:#FFFFFF;  /* text on accent */
+  --accent-soft:rgba(35,73,214,.08);
+  --accent-line:rgba(35,73,214,.35);
+  --ok:#1E9E5A;          /* load: low */
+  --amber:#D98A00;       /* load: medium */
+  --danger:#D93A2B;      /* load: high */
+  --ink:#16181C;         /* dark blocks (hero band, footer) */
+  --r:12px;
+  --pad:16px;            /* side gutter on phones */
+  --btn-h:52px;          /* fixed button height */
+  --font-head:"Manrope",system-ui,sans-serif;
+  --font:"Onest",system-ui,sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,monospace;
+}
+
+/* Buttons: fixed height, full width by default, no glow shadows. */
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:var(--btn-h);
+  border:0;border-radius:10px;background:var(--accent);color:var(--accent-ink);
+  font:600 15px/1 var(--font);letter-spacing:.01em;text-decoration:none;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+.btn:disabled{background:#C9C8C2;color:#7F8187;cursor:default}

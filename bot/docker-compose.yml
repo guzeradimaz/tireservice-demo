@@ -1,0 +1,16 @@
+services:
+  tireservice-bot:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DB_PATH: /app/state/tireservice.db
+      HTTP_HOST: 0.0.0.0
+      HTTP_PORT: 8827
+    volumes:
+      - ./config.json:/app/config.json:ro   # тот же файл, что копируется в public/data/
+      - tireservice-state:/app/state
+    ports:
+      - "127.0.0.1:8827:8827"   # nginx: /api/ -> 127.0.0.1:8827/api/
+volumes:
+  tireservice-state:
